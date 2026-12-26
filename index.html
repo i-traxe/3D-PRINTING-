@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3D Print Studio</title>
+<meta name="claude:search" content="A single-page 3D printing service website with an animated 3D print, PLA and PETG price calculator by weight, UPI QR payment and WhatsApp ordering.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#171717;--mute:#5c5c5c;--line:#d8d8d8;--soft:#f3f3f1;--hot:#d9430d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#181a1b;--ink:#f1f1ee;--mute:#adb0b1;--line:#3a3e40;--soft:#222527;--hot:#ff7038}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#181a1b;--ink:#f1f1ee;--mute:#adb0b1;--line:#3a3e40;--soft:#222527;--hot:#ff7038}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Jost,system-ui,sans-serif}
+main,nav{max-width:680px;margin:auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px}
+a{color:inherit}
+h1{font-size:clamp(2.3rem,10vw,3.8rem);line-height:1.02;letter-spacing:-.02em;margin:20px 0 14px}
+h2{font-size:1.6rem;line-height:1.2;margin-bottom:14px}
+h3{font-size:1.05rem;margin-top:16px}
+p,li{color:var(--mute)}
+section{padding:36px 0;border-top:1px solid var(--line)}
+#stage{height:42vh;min-height:270px;touch-action:pan-y;background:var(--soft);border-radius:6px;margin:22px 0}
+.btn{display:block;width:100%;border:2px solid var(--hot);border-radius:6px;padding:13px;margin-top:12px;background:var(--hot);color:var(--bg);font:600 1rem Jost,system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+ol{padding-left:20px}ul{padding-left:18px}li{margin-bottom:8px}
+label{display:block;margin-top:14px;font-weight:600}
+input,select,textarea{width:100%;padding:12px;margin-top:4px;font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.sum{background:var(--soft);padding:14px;border-radius:6px;margin-top:16px}
+#total{font-size:2.2rem;font-weight:800;color:var(--ink)}
+#pay{display:none;text-align:center}
+#qr{display:inline-block;background:#fff;padding:14px;margin:12px 0}
+#qr:empty{display:none}
+details{border-bottom:1px solid var(--line);padding:13px 0}
+summary{font-weight:600;cursor:pointer}
+footer{padding:28px 0 40px;border-top:1px solid var(--line)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:2}
+nav a{background:var(--ink);color:var(--bg);padding:7px 16px;border-radius:6px;text-decoration:none;font-weight:600}
+.hero{background:#c73e0c;border-radius:14px;padding:6px 20px 22px}
+.hero h1,.hero p{color:#fff}
+.hero #stage{background:#1f2326}
+.hero .btn{background:#fff;border-color:#fff;color:#171717}
+.hero .alt{background:transparent;color:#fff}
+section{border-top:0;scroll-margin-top:60px}
+h2{font-size:1.9rem;font-weight:800}
+h2::after{content:"";display:block;width:48px;height:5px;background:var(--hot);margin-top:8px}
+h3{border-left:4px solid var(--hot);padding-left:10px}
+h3+p{padding-left:14px}
+#order{background:var(--soft);border-radius:14px;padding:26px 18px;margin:20px 0}
+.sum{background:var(--bg);border:2px dashed var(--hot)}
+
+/* premium look */
+:root{color-scheme:light;--bg:#f8f8f6;--ink:#12211d;--mute:#4f5e58;--line:#d9ddd8;--soft:#eef0ec;--hot:#80632a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1815;--ink:#eeeae0;--mute:#aab5ae;--line:#2b3d36;--soft:#13221e;--hot:#c9a96a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1815;--ink:#eeeae0;--mute:#aab5ae;--line:#2b3d36;--soft:#13221e;--hot:#c9a96a}
+body{font-weight:300}
+h1,h2,h3,summary,#total,nav b{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:.01em}
+h1{font-size:clamp(2.7rem,12vw,4.4rem)}
+h2{font-size:2.2rem}h2::after{height:1px;width:64px;margin-top:12px}
+h3{font-size:1.45rem;border:0;padding:14px 0 0;border-top:1px solid var(--line)}h3+p{padding:0}
+summary,nav b{font-size:1.3rem}
+section{padding:52px 0}
+.hero{background:#0d1815;border:1px solid #c9a96a;border-radius:2px;padding:14px 20px 26px;text-align:center}
+.hero h1{color:#eeeae0}.hero p{color:#c3cbc5}
+.hero #stage{background:radial-gradient(circle,#1d332c,#0d1815 70%)}
+.btn{border-radius:2px;font-weight:500;padding:15px;letter-spacing:.03em}
+.hero .btn{background:#c9a96a;border-color:#c9a96a;color:#0d1815}
+.hero .alt{background:transparent;border-color:#c9a96a;color:#eeeae0}
+nav a,input,select,textarea,.sum,#order{border-radius:2px}
+nav a{background:transparent;color:var(--ink);border:1px solid var(--hot);font-weight:400}
+#order{border:1px solid var(--hot)}
+.sum{border:1px solid var(--hot)}
+th{font-weight:500;color:var(--hot)}
+
+/* polish */
+::selection{background:#c9a96a;color:#0d1815}
+body{font-size:16.5px;line-height:1.75}
+nav{border-bottom:1px solid var(--line)}
+nav b{letter-spacing:.06em;font-size:1.5rem}
+.hero{margin-top:18px;padding:30px 22px 30px;outline:1px solid #c9a96a66;outline-offset:6px}
+.hero h1{margin-top:0;font-weight:600}
+.hero #stage{height:50vh;min-height:320px;border-top:1px solid #c9a96a55;border-bottom:1px solid #c9a96a55;border-radius:0}
+.btn{transition:transform .2s,filter .2s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-2px)}
+button.btn:not(.alt),.hero a.btn:not(.alt){background:linear-gradient(110deg,#a8843f,#ecd9a4 45%,#b8934c);border-color:#c9a96a;color:#0d1815}
+h2{text-align:center;margin-bottom:26px}h2::after{margin:14px auto 0}
+ol{list-style:none;padding:0;counter-reset:s}
+ol li{counter-increment:s;display:flex;gap:18px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line);margin:0}
+ol li::before{content:counter(s,upper-roman);font:600 1.6rem 'Cormorant Garamond',Georgia,serif;color:var(--hot);min-width:28px}
+td,th{padding:14px 8px}
+#order{padding:40px 20px;outline:1px solid var(--line);outline-offset:6px}
+input,select,textarea{padding:14px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--hot);outline-offset:1px}
+#total{font-size:3rem;color:var(--hot)}
+footer{text-align:center}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><b>3D Print Studio</b><a href="#order">Order now</a></nav>
+<main>
+<div class="hero"><h1>Your design, made real.</h1>
+<p>Made-to-order 3D printing in PLA and PETG, priced by the gram.</p>
+<div id="stage" aria-label="A vase being 3D printed layer by layer"></div>
+<a class="btn" href="#order">Order now</a>
+<a class="btn alt" data-wa="Hi, I have a question about 3D printing.">Ask on WhatsApp</a></div>
+
+<section><h2>What you can get printed</h2>
+<h3>Gifts and decor</h3><p>Figurines, name plates, planters, lamps and desk pieces.</p>
+<h3>Student projects</h3><p>Enclosures, mounts and models for college and school work.</p>
+<h3>Prototypes</h3><p>Test the fit of your product before you spend on a mould.</p>
+<h3>Spare parts</h3><p>That one broken knob or clip you can't find in any shop.</p>
+</section>
+
+<section><h2>PLA or PETG?</h2>
+<table><tr><th></th><th>PLA</th><th>PETG</th></tr>
+<tr><td>Price per gram</td><td>₹8</td><td>₹9</td></tr>
+<tr><td>Good for</td><td>Decor, figurines, display models</td><td>Parts that get handled or used daily</td></tr>
+<tr><td>Strength</td><td>Stiff, can snap on impact</td><td>Tougher, slightly flexible</td></tr>
+<tr><td>Heat</td><td>Softens in a hot car</td><td>Handles more heat</td></tr></table>
+</section>
+
+<section><h2>What it costs</h2>
+<table><tr><th>Print weight</th><th>PLA</th><th>PETG</th></tr>
+<tr><td>20 g</td><td>₹160</td><td>₹180</td></tr>
+<tr><td>50 g</td><td>₹400</td><td>₹450</td></tr>
+<tr><td>150 g</td><td>₹1,200</td><td>₹1,350</td></tr></table>
+<p>Shipping is extra. Enter your PIN code in the order form to see it.</p>
+<a class="btn alt" data-wa="Hi, I want to ask about a discount.">Chat on WhatsApp for a discount</a>
+</section>
+
+<section><h2>How ordering works</h2>
+<ol><li>Send your STL file, photo or idea on WhatsApp.</li><li>We reply with the print weight.</li><li>Enter the weight and your PIN code, then pay by UPI.</li><li>Send the payment screenshot. We check it and start printing.</li></ol>
+</section>
+
+<section id="order"><h2>Place your order</h2>
+<form id="form">
+<label>Material<select id="mat"><option value="8">PLA, ₹8 per gram</option><option value="9">PETG, ₹9 per gram</option></select></label>
+<label>Print weight in grams (we tell you this)<input id="g" type="number" min="1" step="any" inputmode="decimal" required></label>
+<label>PIN code<input id="pin" inputmode="numeric" maxlength="6" pattern="[1-8][0-9]{5}" title="Enter a 6 digit PIN code" autocomplete="postal-code" required></label>
+<p id="zone" aria-live="polite">Enter your PIN code to see shipping.</p>
+<label>Name<input id="nm" required autocomplete="name"></label>
+<label>Delivery address<textarea id="ad" rows="3" required></textarea></label>
+<div class="sum"><p id="split"></p><div id="total"></div></div>
+<button class="btn">Continue to payment</button>
+</form>
+<div id="pay">
+<h3 id="msg"></h3>
+<div id="qr"></div>
+<a class="btn" id="upi">Open UPI app</a>
+<a class="btn" id="shot" target="_blank" rel="noopener">I have paid, send screenshot</a>
+<button class="btn alt" id="back" type="button">Edit order</button>
+</div>
+</section>
+
+<section><h2>Before you send a file</h2>
+<ul><li>STL works best. A photo or rough sketch is fine to start with.</li><li>Tell us the size you want in mm or cm.</li><li>Mention the colour and where the part will be used.</li></ul>
+</section>
+
+<section><h2>Questions</h2>
+<details><summary>I don't have a 3D file. Can I still order?</summary><p>Message us with photos and measurements, and we will tell you if we can make it.</p></details>
+<details><summary>How long will my order take?</summary><p>It depends on size and quantity. Ask on WhatsApp before you pay.</p></details>
+<details><summary>Will the surface be perfectly smooth?</summary><p>No. 3D prints show fine layer lines. That is normal for this process.</p></details>
+<details><summary>Do you take bulk orders?</summary><p>Message us with the quantity and we will quote a price.</p></details>
+</section>
+
+<footer><p>WhatsApp: +91 80730 67935</p><a class="btn alt" data-wa="Hi, I want to get something 3D printed.">Message us</a></footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// Put your UPI ID here, e.g. "name@bank"
+const UPI_ID = "";
+const PAYEE = "3D Print Studio";
+const WA = "918073067935";
+const $ = id => document.getElementById(id);
+const wa = t => "https://wa.me/" + WA + "?text=" + encodeURIComponent(t);
+document.querySelectorAll("[data-wa]").forEach(a => { a.href = wa(a.dataset.wa); a.target = "_blank"; a.rel = "noopener"; });
+// SHIPPING RATES (flat per order, from Bengaluru)
+const zone = p => {
+  if (!/^[1-8]\d{5}$/.test(p)) return null;
+  if (/^(17|18|19|78|79|737|744|68255)/.test(p)) return ["Zone E, hill states, North East and islands", 400];
+  if (p.startsWith("560")) return ["Zone A, Bengaluru", 150];
+  if (/^(5[0-3]|5[6-9]|6[0-4]|6[7-9]|403)/.test(p)) return ["Zone B, South India and Goa", 200];
+  if (/^(400|411|110|121|122|201|700|380)/.test(p)) return ["Zone C, metro cities", 250];
+  return ["Zone D, rest of India", 300];
+};
+const order = () => {
+  const g = Math.max(0, +$("g").value || 0), pin = $("pin").value.trim(), z = zone(pin), ship = z ? z[1] : 0;
+  const print = Math.ceil(g * $("mat").value);
+  return { g, pin, z, ship, print, total: print + ship, n: $("mat").value === "8" ? "PLA" : "PETG" };
+};
+const update = () => { const o = order(); $("split").textContent = "Print ₹" + o.print + (o.z ? " + shipping ₹" + o.ship : " (shipping not added yet)"); $("zone").textContent = o.z ? o.z[0] + ": shipping ₹" + o.ship : "Enter your PIN code to see shipping."; $("total").textContent = "₹" + o.total.toLocaleString("en-IN"); };
+$("form").oninput = update; update();
+$("form").onsubmit = e => {
+  e.preventDefault();
+  const o = order();
+  $("form").style.display = "none"; $("pay").style.display = "block"; $("qr").innerHTML = "";
+  const details = `Name: ${$("nm").value}\nMaterial: ${o.n}, ${o.g}g\nPrint: ₹${o.print}, Shipping: ₹${o.ship}, Total: ₹${o.total}\nAddress: ${$("ad").value}, PIN ${o.pin}`;
+  $("upi").style.display = UPI_ID ? "block" : "none";
+  if (UPI_ID) {
+    const link = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(PAYEE)}&am=${o.total}&cu=INR&tn=3D%20print%20order`;
+    $("upi").href = link;
+    if (window.QRCode) new QRCode($("qr"), { text: link, width: 220, height: 220 });
+    $("msg").textContent = "Scan to pay ₹" + o.total;
+    $("shot").textContent = "I have paid, send screenshot";
+    $("shot").href = wa("Hi, I have paid. Sending the screenshot.\n" + details);
+  } else {
+    $("msg").textContent = "Online payment is not set up yet. Send your order on WhatsApp.";
+    $("shot").textContent = "Send order on WhatsApp";
+    $("shot").href = wa("Hi, I want to place an order.\n" + details);
+  }
+};
+$("back").onclick = () => { $("pay").style.display = "none"; $("form").style.display = "block"; };
+
+// 3D vase printing animation
+if (window.THREE) try {
+  const box = $("stage");
+  const r = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  r.setPixelRatio(Math.min(devicePixelRatio, 2));
+  box.appendChild(r.domElement);
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, .1, 100);
+  cam.position.set(0, 2.2, 8); cam.lookAt(0, 0, 0);
+  const model = new THREE.Group(); scene.add(model);
+  const N = 70, S = 96, layers = [];
+  const point = (i, a) => {
+    const t = i / N;
+    const R = (1.1 + .5 * Math.sin(t * 5)) * (1 + .09 * Math.sin(8 * a + t * 7));
+    return new THREE.Vector3(Math.cos(a) * R, t * 4 - 2, Math.sin(a) * R);
+  };
+  for (let i = 0; i < N; i++) {
+    const curve = new THREE.CatmullRomCurve3(Array.from({ length: S }, (_, k) => point(i, k / S * Math.PI * 2)), true);
+    const c = new THREE.Color("#8a6a2f").lerp(new THREE.Color("#f0d9a0"), i / N);
+    const m = new THREE.Mesh(new THREE.TubeGeometry(curve, S, .032, 6, true), new THREE.MeshBasicMaterial({ color: c }));
+    layers.push(m); model.add(m);
+  }
+  const nozzle = new THREE.Mesh(new THREE.ConeGeometry(.2, .5, 20), new THREE.MeshBasicMaterial({ color: 0x888888 }));
+  nozzle.rotation.x = Math.PI; model.add(nozzle);
+  const grid = new THREE.GridHelper(5, 10, 0x5c7a6e, 0x2f4a40);
+  grid.position.y = -2.05; model.add(grid);
+  const size = () => { r.setSize(box.clientWidth, box.clientHeight); cam.aspect = box.clientWidth / box.clientHeight; cam.updateProjectionMatrix(); };
+  size(); addEventListener("resize", size);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  (function frame(ms = 0) {
+    const p = still ? N : Math.min(N, (ms / 90) % (N + 30));
+    layers.forEach((l, i) => l.visible = i < p);
+    nozzle.visible = p < N;
+    nozzle.position.copy(point(p, ms / 160)); nozzle.position.y += .3;
+    model.rotation.y = still ? 0 : ms / 3000;
+    r.render(scene, cam);
+    if (!still) requestAnimationFrame(frame);
+  })();
+} catch (e) { $("stage").style.display = "none"; }
+</script>
+</body>
+</html>
